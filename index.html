@@ -1,0 +1,1365 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guía de uso ético de IA | Facultad de Ciencias Religiosas y Filosofía UCT</title>
+  <style>
+    :root {
+      --uct-blue: #002f6c;
+      --uct-blue-2: #0a4c8f;
+      --uct-gold: #f5a800;
+      --ink: #132238;
+      --muted: #5d687a;
+      --line: #d9e2ef;
+      --paper: #fffdf8;
+      --soft-blue: #eaf3ff;
+      --soft-gold: #fff3d8;
+      --soft-green: #eaf8ef;
+      --soft-red: #ffeded;
+      --soft-purple: #f1edff;
+      --green: #17834a;
+      --red: #b91c1c;
+      --purple: #6b46c1;
+      --shadow: 0 18px 44px rgba(16, 36, 64, .11);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(234, 243, 255, .86), rgba(255, 253, 248, .98) 420px),
+        var(--paper);
+      line-height: 1.55;
+    }
+
+    a { color: var(--uct-blue-2); }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 12px clamp(18px, 4vw, 52px);
+      background: rgba(255, 255, 255, .92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 210px;
+      font-weight: 800;
+      color: var(--uct-blue);
+    }
+
+    .seal {
+      width: 156px;
+      height: 52px;
+      object-fit: contain;
+      flex: 0 0 auto;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .nav a, .ghost-button, .copy-btn, .tab-btn, .quiz-option, .tool-chip {
+      min-height: 38px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
+    }
+
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 10px;
+      text-decoration: none;
+      font-size: .92rem;
+    }
+
+    button:hover, .nav a:hover {
+      transform: translateY(-1px);
+      border-color: #9ab6d8;
+      box-shadow: 0 8px 18px rgba(0, 47, 108, .10);
+    }
+
+    main { overflow: hidden; }
+
+    .hero {
+      min-height: 620px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(320px, .72fr);
+      gap: clamp(22px, 4vw, 54px);
+      align-items: center;
+      padding: clamp(34px, 6vw, 70px) clamp(18px, 5vw, 78px) 36px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border: 1px solid rgba(245, 168, 0, .48);
+      border-radius: var(--radius);
+      background: rgba(255, 243, 216, .78);
+      color: #704400;
+      font-weight: 800;
+      font-size: .92rem;
+    }
+
+    h1, h2, h3 { line-height: 1.1; letter-spacing: 0; }
+
+    h1 {
+      margin: 18px 0 14px;
+      color: var(--uct-blue);
+      font-size: clamp(2.35rem, 6.5vw, 5.6rem);
+      max-width: 980px;
+    }
+
+    .lead {
+      max-width: 840px;
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      color: #314156;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .quick-guide {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 820px;
+      margin-top: 22px;
+    }
+
+    .quick-guide div {
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-left-width: 5px;
+      border-radius: var(--radius);
+      background: #fff;
+      font-weight: 760;
+    }
+
+    .quick-guide .quick-yes { border-left-color: var(--green); }
+    .quick-guide .quick-no { border-left-color: var(--red); }
+
+    .quick-guide strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--ink);
+    }
+
+    .primary, .secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: var(--radius);
+      font-weight: 850;
+      text-decoration: none;
+    }
+
+    .primary {
+      background: var(--uct-blue);
+      color: #fff;
+      border: 1px solid var(--uct-blue);
+    }
+
+    .secondary {
+      background: #fff;
+      color: var(--uct-blue);
+      border: 1px solid #b7c7dc;
+    }
+
+    .quote-panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-top: 8px solid var(--uct-gold);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(20px, 3vw, 32px);
+    }
+
+    .quote-panel blockquote {
+      margin: 0;
+      font-size: clamp(1.04rem, 2vw, 1.28rem);
+      font-weight: 720;
+      color: #17345f;
+    }
+
+    .quote-panel cite {
+      display: block;
+      margin-top: 16px;
+      color: var(--muted);
+      font-style: normal;
+      font-weight: 800;
+    }
+
+    section {
+      padding: 58px clamp(18px, 5vw, 78px);
+      scroll-margin-top: 86px;
+    }
+
+    .section-head {
+      max-width: 930px;
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 10px;
+      color: var(--uct-blue);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    .card, .decision-card, .example-card, .quiz-card, .source-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 26px rgba(18, 37, 63, .07);
+    }
+
+    .card {
+      grid-column: span 3;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+      transform: translateY(0);
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease, background .22s ease;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: auto 18px 0;
+      height: 4px;
+      border-radius: 999px 999px 0 0;
+      background: linear-gradient(90deg, var(--uct-gold), var(--uct-blue-2), var(--green));
+      transform: scaleX(.18);
+      transform-origin: left;
+      opacity: .42;
+      transition: transform .22s ease, opacity .22s ease;
+    }
+
+    .card:hover,
+    .card:focus-within {
+      transform: translateY(-7px);
+      border-color: #9ab6d8;
+      background: linear-gradient(180deg, #fff, #f8fbff);
+      box-shadow: 0 18px 38px rgba(18, 37, 63, .13);
+    }
+
+    .card:hover::after,
+    .card:focus-within::after {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+
+    .card h3, .decision-card h3, .example-card h3, .quiz-card h3 {
+      margin: 0 0 10px;
+      color: var(--uct-blue);
+      font-size: 1.15rem;
+    }
+
+    .card p, .decision-card p, .example-card p, .quiz-card p {
+      margin: 0;
+      color: #3d4d61;
+    }
+
+    .mini-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      margin-bottom: 12px;
+      border-radius: 50%;
+      background: var(--soft-gold);
+      color: #7a4a00;
+      font-weight: 900;
+      transition: transform .22s ease, background .22s ease, color .22s ease;
+    }
+
+    .card:hover .mini-label,
+    .card:focus-within .mini-label {
+      transform: rotate(-6deg) scale(1.12);
+      background: var(--uct-blue);
+      color: #fff;
+    }
+
+    .decision-card {
+      grid-column: span 4;
+      padding: 0;
+      overflow: hidden;
+      position: relative;
+      transform: translateY(0);
+      transition: transform .22s ease, box-shadow .22s ease, opacity .22s ease, border-color .22s ease;
+    }
+
+    .decision-card:hover,
+    .decision-card:focus-within,
+    .decision-card.is-focused {
+      transform: translateY(-6px);
+      border-color: #6f93bf;
+      box-shadow: 0 20px 42px rgba(18, 37, 63, .15);
+      z-index: 2;
+    }
+
+    .decision-card.is-dimmed {
+      opacity: .48;
+      filter: saturate(.7);
+    }
+
+    .decision-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 18px;
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.18rem;
+      transition: letter-spacing .22s ease;
+    }
+
+    .decision-card:hover .decision-title,
+    .decision-card:focus-within .decision-title,
+    .decision-card.is-focused .decision-title {
+      letter-spacing: .02em;
+    }
+
+    .decision-title.green { background: var(--green); }
+    .decision-title.gold { background: #dc8800; }
+    .decision-title.red { background: var(--red); }
+
+    .decision-card ul {
+      margin: 0;
+      padding: 18px 22px 20px 38px;
+    }
+
+    .decision-card li { margin: 8px 0; }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .check-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .check-item input {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--uct-blue);
+      flex: 0 0 auto;
+    }
+
+    .meter {
+      margin-top: 18px;
+      height: 14px;
+      border-radius: 999px;
+      background: #d9e2ef;
+      overflow: hidden;
+    }
+
+    .meter span {
+      display: block;
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--uct-gold), var(--green));
+      transition: width .2s ease;
+    }
+
+    .meter-text {
+      margin-top: 8px;
+      font-weight: 850;
+      color: var(--uct-blue);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn, .tool-chip {
+      padding: 9px 12px;
+    }
+
+    .tab-btn.active, .tool-chip.active {
+      background: var(--uct-blue);
+      color: #fff;
+      border-color: var(--uct-blue);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .tab-radio {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #actividades .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #actividades .panel { display: none; }
+    #tab-ensayo:checked ~ #panel-ensayo,
+    #tab-biblia:checked ~ #panel-biblia,
+    #tab-clase:checked ~ #panel-clase,
+    #tab-presentacion:checked ~ #panel-presentacion { display: block; }
+
+    #tab-ensayo:checked ~ .tabs label[for="tab-ensayo"],
+    #tab-biblia:checked ~ .tabs label[for="tab-biblia"],
+    #tab-clase:checked ~ .tabs label[for="tab-clase"],
+    #tab-presentacion:checked ~ .tabs label[for="tab-presentacion"] {
+      background: var(--uct-blue);
+      color: #fff;
+      border-color: var(--uct-blue);
+    }
+
+    .example-card {
+      grid-column: span 6;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--soft-blue);
+      color: #17345f;
+      font-size: .86rem;
+      font-weight: 800;
+    }
+
+    .prompt-box, .cite-box {
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: #f8fbff;
+    }
+
+    .prompt-box strong, .cite-box strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--uct-blue);
+    }
+
+    .copy-btn {
+      align-self: flex-start;
+      padding: 8px 10px;
+      font-size: .9rem;
+    }
+
+    .citation-layout {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .tool-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .citation-panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .citation-panel dl {
+      margin: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .citation-panel dt {
+      font-weight: 900;
+      color: var(--uct-blue);
+    }
+
+    .citation-panel dd {
+      margin: 5px 0 0;
+      color: #35455a;
+    }
+
+    .callout {
+      margin-top: 16px;
+      padding: 16px;
+      border-left: 5px solid var(--uct-gold);
+      border-radius: var(--radius);
+      background: var(--soft-gold);
+      color: #4a3608;
+      font-weight: 720;
+    }
+
+    .accordion {
+      display: grid;
+      gap: 10px;
+    }
+
+    details {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: 0 8px 20px rgba(18, 37, 63, .06);
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 900;
+      color: var(--uct-blue);
+    }
+
+    details p, details ul { color: #3d4d61; }
+
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .quiz-card {
+      padding: 18px;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .quiz-option {
+      width: 100%;
+      padding: 11px 12px;
+      text-align: left;
+      font-weight: 720;
+    }
+
+    .quiz-option.correct {
+      border-color: var(--green);
+      background: var(--soft-green);
+    }
+
+    .quiz-option.wrong {
+      border-color: var(--red);
+      background: var(--soft-red);
+    }
+
+    .quiz-feedback {
+      min-height: 24px;
+      margin-top: 10px;
+      font-weight: 800;
+    }
+
+    .score-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: var(--radius);
+      background: var(--uct-blue);
+      color: #fff;
+    }
+
+    .score-box strong { font-size: 1.25rem; }
+
+    .ghost-button {
+      padding: 9px 12px;
+      font-weight: 850;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .gallery figure {
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 10px 24px rgba(18, 37, 63, .08);
+    }
+
+    .gallery img {
+      width: 100%;
+      display: block;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: top;
+    }
+
+    .gallery figcaption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px;
+      font-size: .9rem;
+      font-weight: 800;
+      color: var(--uct-blue);
+    }
+
+    .download-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 5px 9px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--uct-blue);
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 850;
+      text-decoration: none;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    .download-btn:hover {
+      transform: translateY(-1px);
+      background: var(--uct-blue-2);
+      box-shadow: 0 8px 18px rgba(0, 47, 108, .14);
+    }
+
+    .sources {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .source-card {
+      padding: 16px;
+    }
+
+    .source-card strong {
+      display: block;
+      color: var(--uct-blue);
+      margin-bottom: 6px;
+    }
+
+    .reference-list {
+      margin: 18px 0 0;
+      padding: 18px 18px 18px 34px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 24px rgba(18, 37, 63, .06);
+      color: #3d4d61;
+    }
+
+    .reference-list li { margin: 9px 0; }
+
+    .authorship {
+      margin-top: 20px;
+      padding: 18px;
+      border: 1px solid rgba(245, 168, 0, .42);
+      border-radius: var(--radius);
+      background: rgba(255, 243, 216, .92);
+      color: #493505;
+      box-shadow: 0 10px 24px rgba(18, 37, 63, .06);
+    }
+
+    .authorship strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--uct-blue);
+    }
+
+    footer {
+      padding: 28px clamp(18px, 5vw, 78px);
+      background: var(--uct-blue);
+      color: #fff;
+    }
+
+    footer p {
+      margin: 0;
+      max-width: 980px;
+    }
+
+    @media (max-width: 980px) {
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .card, .decision-card, .example-card { grid-column: span 12; }
+      .citation-layout { grid-template-columns: 1fr; }
+      .tool-list { flex-direction: row; flex-wrap: wrap; }
+      .gallery, .sources { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .nav { display: none; }
+      .brand { align-items: flex-start; flex-direction: column; }
+      .seal { width: 190px; height: auto; }
+      .checklist { grid-template-columns: 1fr; }
+      .quick-guide { grid-template-columns: 1fr; }
+      .hero-actions a { width: 100%; }
+      section { padding-top: 44px; padding-bottom: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" aria-label="Universidad Católica de Temuco">
+      <img class="seal" src="./assets/logo-uct.png" alt="Universidad Católica de Temuco">
+      <span>Facultad de Ciencias Religiosas y Filosofía</span>
+    </div>
+    <nav class="nav" aria-label="Secciones de la guía">
+      <a href="#semaforo">Semáforo</a>
+      <a href="#actividades">Actividades</a>
+      <a href="#citar">Citar IA</a>
+      <a href="#autoevaluacion">Autoevaluación</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div>
+        <span class="eyebrow">Guía interactiva para estudiantes</span>
+        <h1>Uso ético y formativo de inteligencia artificial</h1>
+        <p class="lead">
+          Estimado/a estudiante, esta guía tiene por objetivo ayudarte a revisar los usos permitidos de IA en las actividades académicas, declarar su uso con transparencia, proteger tu autoría y fortalecer tu aprendizaje en el marco de una formación crítica, ética y humanista.
+        </p>
+        <div class="quick-guide" aria-label="Orientación ética rápida">
+          <div class="quick-yes"><strong>Sí puedes</strong>Usar IA como apoyo para idear, estudiar, revisar y mejorar un trabajo que sigue siendo tuyo.</div>
+          <div class="quick-no"><strong>No puedes</strong>Copiar una respuesta o ensayo, no revisarlo y entregarlo como si fuera de tu autoría.</div>
+        </div>
+        <div class="hero-actions">
+          <a class="primary" href="#semaforo">Ver qué está permitido</a>
+          <a class="secondary" href="#citar">Aprender a citar IA</a>
+        </div>
+      </div>
+      <aside class="quote-panel" aria-label="Cita de Papa León XIV">
+        <blockquote>
+          "En la era de la inteligencia artificial, en la que la dignidad humana corre el riesgo de verse eclipsada por nuevas formas de deshumanización, tenemos el deber urgente de permanecer profundamente humanos (...) El verdadero progreso nace siempre de un corazón abierto al otro, de una inteligencia dispuesta a escuchar, de una voluntad que busca lo que une más que lo que separa".
+        </blockquote>
+        <cite>Papa León XIV, <a href="https://www.vatican.va/content/leo-xiv/es/encyclicals/documents/20260515-magnifica-humanitas.html" target="_blank" rel="noopener"><em>Magnifica humanitas</em>, n. 15</a></cite>
+      </aside>
+    </section>
+
+    <section id="principios">
+      <div class="section-head">
+        <h2>Principios para decidir</h2>
+        <p>Antes de usar una herramienta de IA, revisa si tu decisión respeta la integridad académica, tu responsabilidad personal y la dignidad de las personas.</p>
+      </div>
+      <div class="grid">
+        <article class="card" tabindex="0">
+          <span class="mini-label">1</span>
+          <h3>Integridad</h3>
+          <p>Aprende con IA, no para ocultar el trabajo propio ni para presentar como tuyo lo que no construiste.</p>
+        </article>
+        <article class="card" tabindex="0">
+          <span class="mini-label">2</span>
+          <h3>Transparencia</h3>
+          <p>Declara qué herramienta usaste, con qué propósito y qué decisiones finales tomaste tú.</p>
+        </article>
+        <article class="card" tabindex="0">
+          <span class="mini-label">3</span>
+          <h3>Pensamiento crítico</h3>
+          <p>Contrasta datos, fuentes y argumentos. La IA puede equivocarse, inventar referencias o reproducir sesgos.</p>
+        </article>
+        <article class="card" tabindex="0">
+          <span class="mini-label">4</span>
+          <h3>Respeto y cuidado</h3>
+          <p>No ingreses datos personales, sensibles o confidenciales. Cuida la privacidad, la autoría y la dignidad de otras personas.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="semaforo">
+      <div class="section-head">
+        <h2>Semáforo de uso</h2>
+        <p>Usa esta matriz como primera orientación. Si la instrucción de tu docente indica algo distinto, siempre prevalece esa indicación.</p>
+      </div>
+      <div class="grid">
+        <article class="decision-card" tabindex="0">
+          <div class="decision-title green">Sí, está permitido</div>
+          <ul>
+            <li>Generar ideas iniciales para una reflexión, clase o exposición.</li>
+            <li>Organizar apuntes, crear esquemas o preparar preguntas de estudio.</li>
+            <li>Mejorar la redacción de un borrador propio sin cambiar el sentido.</li>
+            <li>Solicitar retroalimentación sobre claridad, coherencia o estructura.</li>
+            <li>Crear material visual de apoyo si se declara la herramienta utilizada.</li>
+          </ul>
+        </article>
+        <article class="decision-card" tabindex="0">
+          <div class="decision-title gold">Consulta antes</div>
+          <ul>
+            <li>La actividad no especifica si se permite IA.</li>
+            <li>La IA redacta partes sustantivas del análisis o la interpretación.</li>
+            <li>Quieres traducir, resumir o reformular completamente un texto.</li>
+            <li>Trabajarás con entrevistas, datos personales, casos reales o información sensible.</li>
+            <li>La evaluación busca medir exactamente la habilidad que delegarías a la IA.</li>
+          </ul>
+        </article>
+        <article class="decision-card" tabindex="0">
+          <div class="decision-title red">No está permitido</div>
+          <ul>
+            <li>Entregar como propio un texto, cita, imagen o argumento generado por IA.</li>
+            <li>Inventar fuentes, datos, autores, citas o referencias académicas.</li>
+            <li>Usarla en pruebas o tareas individuales sin autorización explícita.</li>
+            <li>Ocultar el uso de IA cuando influyó en el trabajo entregado.</li>
+            <li>Sustituir tu reflexión personal, filosófica, disciplinar o crítica.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="actividades">
+      <div class="section-head">
+        <h2>Ejemplos por actividad</h2>
+        <p>Selecciona una actividad frecuente del curso y revisa usos adecuados, límites y un ejemplo de prompt que puedes adaptar.</p>
+      </div>
+      <input class="tab-radio" type="radio" name="actividad-tab" id="tab-ensayo" checked>
+      <input class="tab-radio" type="radio" name="actividad-tab" id="tab-biblia">
+      <input class="tab-radio" type="radio" name="actividad-tab" id="tab-clase">
+      <input class="tab-radio" type="radio" name="actividad-tab" id="tab-presentacion">
+
+      <div class="tabs" role="tablist" aria-label="Tipos de actividad">
+        <label class="tab-btn" for="tab-ensayo" role="tab">Ensayo</label>
+        <label class="tab-btn" for="tab-biblia" role="tab">Lectura y análisis</label>
+        <label class="tab-btn" for="tab-clase" role="tab">Proyecto</label>
+        <label class="tab-btn" for="tab-presentacion" role="tab">Presentación</label>
+      </div>
+
+      <div class="panel" id="panel-ensayo">
+        <div class="grid">
+          <article class="example-card">
+            <div class="tag-row"><span class="tag">Permitido</span><span class="tag">Redacción propia</span></div>
+            <h3>Ensayo o reflexión académica</h3>
+            <p>Puedes pedir ideas, preguntas orientadoras o revisión de claridad. No delegues la tesis, la argumentación ni la conclusión final.</p>
+            <div class="prompt-box"><strong>Prompt sugerido</strong>Actúa como tutor de escritura académica. Revisa este borrador propio y sugiere mejoras de claridad, coherencia y estructura, sin añadir argumentos nuevos ni cambiar mi postura.</div>
+          </article>
+          <article class="example-card">
+            <div class="tag-row"><span class="tag">Debes declarar</span><span class="tag">Verificar fuentes</span></div>
+            <h3>Declaración breve</h3>
+            <p>Utilicé ChatGPT para recibir retroalimentación sobre la organización de mi borrador. La tesis, el análisis, la selección de fuentes y las conclusiones son de mi responsabilidad.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-biblia">
+        <div class="grid">
+          <article class="example-card">
+            <div class="tag-row"><span class="tag">Consulta</span><span class="tag">Lectura crítica</span></div>
+            <h3>Análisis de un artículo o documento</h3>
+            <p>La IA puede ayudarte a formular preguntas de lectura, pero no debe reemplazar el análisis contextual, conceptual, argumentativo o crítico que solicita la actividad.</p>
+            <div class="prompt-box"><strong>Prompt sugerido</strong>Propón cinco preguntas de comprensión para estudiar este texto. No redactes la interpretación final. Indica qué conceptos, argumentos o antecedentes debo verificar en fuentes académicas confiables.</div>
+          </article>
+          <article class="example-card">
+            <div class="tag-row"><span class="tag">No permitido</span><span class="tag">Fuentes reales</span></div>
+            <h3>Riesgo frecuente</h3>
+            <p>No aceptes citas, autores, datos o referencias académicas sin revisar la fuente original. La IA puede fabricar información que parece plausible.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-clase">
+        <div class="grid">
+          <article class="example-card">
+            <div class="tag-row"><span class="tag">Permitido</span><span class="tag">Diseño de actividades</span></div>
+            <h3>Proyecto o actividad grupal</h3>
+            <p>Puedes pedir ideas de actividades, etapas de trabajo o formas de presentar resultados, siempre adaptándolas a los objetivos, el contexto del curso y los criterios del docente.</p>
+            <div class="prompt-box"><strong>Prompt sugerido</strong>Sugiere tres actividades colaborativas para abordar el tema de la dignidad humana y la IA con estudiantes universitarios. Incluye objetivo, tiempo, recursos y una forma de cierre reflexivo.</div>
+          </article>
+          <article class="example-card">
+            <div class="tag-row"><span class="tag">Autoría</span><span class="tag">Contextualización</span></div>
+            <h3>Tu aporte imprescindible</h3>
+            <p>Selecciona, adapta y justifica las actividades. Una propuesta de IA no conoce por sí sola a las personas participantes, el contexto del curso ni el propósito formativo del proyecto.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-presentacion">
+        <div class="grid">
+          <article class="example-card">
+            <div class="tag-row"><span class="tag">Permitido</span><span class="tag">Apoyo visual</span></div>
+            <h3>Presentaciones e infografías</h3>
+            <p>Es válido usar IA para ordenar contenidos, proponer títulos o crear imágenes de apoyo, siempre que declares su uso y revises pertinencia, sesgos y exactitud.</p>
+            <div class="prompt-box"><strong>Prompt sugerido</strong>Convierte estos apuntes en un esquema de 6 diapositivas. Mantén mis ideas, sugiere títulos breves y marca qué datos requieren verificación en la fuente original.</div>
+          </article>
+          <article class="example-card">
+            <div class="tag-row"><span class="tag">Citación visual</span><span class="tag">Revisión crítica</span></div>
+            <h3>Declaración para imagen IA</h3>
+            <p>Para crear una imagen de apoyo visual utilicé DALL-E. La selección final, edición y pertinencia comunicativa fueron revisadas críticamente por mí.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="check">
+      <div class="section-head">
+        <h2>Antes de entregar</h2>
+        <p>Marca cada punto. Si alguno queda pendiente, revisa tu trabajo antes de subirlo.</p>
+      </div>
+      <div class="checklist" aria-label="Lista de verificación">
+        <label class="check-item"><input type="checkbox" class="check"><span>La idea principal, decisiones y conclusiones son mías.</span></label>
+        <label class="check-item"><input type="checkbox" class="check"><span>Verifiqué datos, citas, fuentes y referencias en documentos confiables.</span></label>
+        <label class="check-item"><input type="checkbox" class="check"><span>Declaré la herramienta de IA, el propósito de uso y mi responsabilidad final.</span></label>
+        <label class="check-item"><input type="checkbox" class="check"><span>No ingresé datos personales, sensibles, confidenciales o privados.</span></label>
+        <label class="check-item"><input type="checkbox" class="check"><span>Puedo explicar con mis palabras lo que entrego.</span></label>
+        <label class="check-item"><input type="checkbox" class="check"><span>El uso de IA no reemplazó el aprendizaje evaluado en la actividad.</span></label>
+      </div>
+      <div class="meter" aria-hidden="true"><span id="meterBar"></span></div>
+      <div class="meter-text" id="meterText">0 de 6 criterios listos.</div>
+    </section>
+
+    <section id="citar">
+      <div class="section-head">
+        <h2>Cómo citar y declarar IA</h2>
+        <p>Cuando la IA influyó en tu proceso o producto, declara su uso. Si incluyes contenido generado o una herramienta relevante para el trabajo, agrega la referencia correspondiente y adapta año, versión, fecha y enlace según el caso real.</p>
+      </div>
+
+      <div class="citation-layout">
+        <div class="tool-list" aria-label="Herramientas de IA">
+          <button class="tool-chip active" data-tool="chatgpt" type="button">ChatGPT</button>
+          <button class="tool-chip" data-tool="claude" type="button">Claude</button>
+          <button class="tool-chip" data-tool="gemini" type="button">Gemini</button>
+          <button class="tool-chip" data-tool="copilot" type="button">Copilot</button>
+          <button class="tool-chip" data-tool="perplexity" type="button">Perplexity</button>
+          <button class="tool-chip" data-tool="imagen" type="button">Imágenes IA</button>
+        </div>
+
+        <article class="citation-panel" aria-live="polite">
+          <h3 id="toolTitle">ChatGPT, OpenAI</h3>
+          <dl>
+            <div>
+              <dt>Referencia APA 7 sugerida</dt>
+              <dd id="apaRef">OpenAI. (2026). <em>ChatGPT</em> [Modelo de lenguaje grande]. https://chat.openai.com/</dd>
+            </div>
+            <div>
+              <dt>Cita parentética</dt>
+              <dd id="parenthetical">(OpenAI, 2026)</dd>
+            </div>
+            <div>
+              <dt>Cita narrativa</dt>
+              <dd id="narrative">OpenAI (2026) fue utilizado como apoyo para revisar la estructura del borrador.</dd>
+            </div>
+            <div>
+              <dt>Declaración de uso en el trabajo</dt>
+              <dd id="statement">Para apoyar la organización inicial de ideas y la revisión de redacción, utilicé ChatGPT (OpenAI). Las decisiones, análisis, verificación de información y conclusiones finales son de mi responsabilidad.</dd>
+            </div>
+          </dl>
+          <button class="copy-btn" type="button" id="copyCitation">Copiar referencia</button>
+          <div class="callout">Importante: la IA no debe aparecer como autora de tu trabajo. La autoría y la rendición de cuentas son humanas.</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="modelos">
+      <div class="section-head">
+        <h2>Modelos de declaración según actividad</h2>
+        <p>Estos textos pueden copiarse y adaptarse al final del trabajo, en una nota metodológica o en el apartado indicado por tu docente.</p>
+      </div>
+      <div class="accordion">
+        <details open>
+          <summary>Uso para lluvia de ideas</summary>
+          <p>Utilicé una herramienta de IA generativa para explorar preguntas iniciales y posibles enfoques del tema. Seleccioné, descarté y reformulé las ideas según los objetivos del curso y las fuentes revisadas.</p>
+        </details>
+        <details>
+          <summary>Uso para mejorar redacción</summary>
+          <p>Utilicé IA para recibir sugerencias de claridad, coherencia y estilo sobre un borrador escrito por mí. No delegué la tesis, los argumentos ni las conclusiones.</p>
+        </details>
+        <details>
+          <summary>Uso para resumen o estudio</summary>
+          <p>Utilicé IA para elaborar preguntas de estudio y un esquema preliminar. Contrasté la información con las lecturas del curso y corregí los elementos imprecisos.</p>
+        </details>
+        <details>
+          <summary>Uso para imagen, afiche o infografía</summary>
+          <p>Utilicé una herramienta de generación de imágenes para crear material visual de apoyo. Revisé críticamente la pertinencia, los sesgos y la coherencia con el propósito académico y comunicativo del trabajo.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="autoevaluacion">
+      <div class="section-head">
+        <h2>Autoevaluación final</h2>
+        <p>Responde estas situaciones. La meta no es memorizar reglas, sino aprender a decidir con transparencia, criterio y responsabilidad.</p>
+      </div>
+      <div class="quiz-grid" id="quiz"></div>
+      <div class="score-box">
+        <strong id="scoreText">Puntaje: 0/5</strong>
+        <button class="ghost-button" type="button" id="resetQuiz">Reiniciar autoevaluación</button>
+      </div>
+    </section>
+
+    <section id="infografia">
+      <div class="section-head">
+        <h2>Material descargable de síntesis</h2>
+        <p>Estas láminas resumen la guía para compartirla, imprimirla o usarla como apoyo rápido en clases. La página amplía estos contenidos con ejemplos, citación, toma de decisiones y autoevaluación.</p>
+      </div>
+      <div class="gallery">
+        <figure>
+          <img src="./assets/infografia-1.png" alt="Primera página de la infografía original sobre uso ético de IA">
+          <figcaption>
+            <span>Material descargable 1: principios y objetivo</span>
+            <a class="download-btn" href="./assets/infografia-1.png" download>Descargar</a>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="./assets/infografia-2.png" alt="Segunda página de la infografía original con semáforo de uso">
+          <figcaption>
+            <span>Material descargable 2: semáforo de uso</span>
+            <a class="download-btn" href="./assets/infografia-2.png" download>Descargar</a>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="./assets/infografia-3.png" alt="Tercera página de la infografía original con ejemplos de citación">
+          <figcaption>
+            <span>Material descargable 3: citación y declaración</span>
+            <a class="download-btn" href="./assets/infografia-3.png" download>Descargar</a>
+          </figcaption>        </figure>
+      </div>
+    </section>
+
+    <section id="fuentes">
+      <div class="section-head">
+        <h2>Marcos de referencia</h2>
+        <p>Esta guía integra orientaciones institucionales, marcos internacionales y criterios de integridad académica para que el uso de IA sea transparente, formativo, responsable y centrado en la persona.</p>
+      </div>
+      <div class="sources">
+        <article class="source-card">
+          <strong>UNESCO: enfoque humanista</strong>
+          Promueve un uso de IA centrado en la dignidad humana, derechos humanos, inclusión, equidad, privacidad, alfabetización en IA, sostenibilidad y supervisión humana.
+        </article>
+        <article class="source-card">
+          <strong>UNESCO: IA generativa en educación</strong>
+          Recomienda regular y diseñar usos pedagógicos seguros, significativos y apropiados para la edad, cuidando privacidad, validación ética y desarrollo de capacidades humanas.
+        </article>
+        <article class="source-card">
+          <strong>OECD: IA confiable</strong>
+          Destaca crecimiento inclusivo, bienestar, derechos humanos, valores democráticos, transparencia, explicabilidad, robustez, seguridad y rendición de cuentas.
+        </article>
+        <article class="source-card">
+          <strong>Comisión Europea: investigación responsable</strong>
+          Recomienda confiabilidad, honestidad, respeto y accountability: verificar resultados, declarar uso, proteger privacidad y asumir responsabilidad humana por el producto final.
+        </article>
+      </div>
+      <ol class="reference-list">
+        <li>Universidad Católica de Temuco. <em>Guía de uso ético de IA UCT</em>.</li>
+        <li>UNESCO. (2021). <em>Recommendation on the Ethics of Artificial Intelligence</em>.</li>
+        <li>UNESCO. (2023). <em>Guidance for generative AI in education and research</em>.</li>
+        <li>OECD. (2019, actualizado en 2024). <em>OECD AI Principles</em>.</li>
+        <li>European Commission. (2026). <em>Living guidelines on the responsible use of generative AI in research</em>.</li>
+        <li>Foltýnek, T., Bjelobaba, S., Glendinning, I., Khan, Z. R., Santos, R., Pavletic, P., & Kravjar, J. (2023). ENAI recommendations on the ethical use of artificial intelligence in education.</li>
+        <li>Moya, B. A., Eaton, S. E., Hayden, A. K., Brennan, R., Wiens, J., & McDermott, B. (2024). Academic integrity and artificial intelligence in higher education contexts.</li>
+        <li>OpenAI. (2026). <em>Codex</em> [Asistente de programación con IA]. https://openai.com/codex/</li>
+      </ol>
+      <div class="authorship">
+        <strong>Declaración de autoría y uso de IA</strong>
+        Esta página fue elaborada por Yanette Castro Giacomozzi con apoyo de Codex, herramienta de inteligencia artificial de OpenAI, para la organización de contenidos, el diseño y la programación. Fue desarrollada en el contexto de la Evaluación 2 del Diplomado IA para transformar la docencia, CINAP, UCTemuco. La revisión y responsabilidad sobre el contenido final corresponden a su autora.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Guía interactiva para orientar el uso ético, responsable y formativo de IA en la Facultad de Ciencias Religiosas y Filosofía, Universidad Católica de Temuco.</p>
+  </footer>
+
+  <script>
+    const topNavLinks = document.querySelectorAll(".nav a[href^='#']");
+
+    function scrollEmbeddedPageTo(target) {
+      const stickyOffset = 86;
+      try {
+        const frame = window.frameElement;
+        if (frame && window.parent && window.parent !== window) {
+          const frameRect = frame.getBoundingClientRect();
+          const targetTop = target.getBoundingClientRect().top;
+          const parentTop = window.parent.pageYOffset || window.parent.document.documentElement.scrollTop || 0;
+          window.parent.scrollTo({
+            top: parentTop + frameRect.top + targetTop - stickyOffset,
+            behavior: "smooth"
+          });
+          return;
+        }
+      } catch (error) {
+        // Si Blackboard bloquea el acceso al contenedor, usamos el scroll interno normal.
+      }
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    topNavLinks.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const target = document.querySelector(link.getAttribute("href"));
+        if (!target) return;
+        event.preventDefault();
+        scrollEmbeddedPageTo(target);
+      });
+    });
+
+    const checks = document.querySelectorAll(".check");
+    const meterBar = document.querySelector("#meterBar");
+    const meterText = document.querySelector("#meterText");
+
+    const decisionCards = document.querySelectorAll("#semaforo .decision-card");
+
+    function focusDecision(activeCard) {
+      decisionCards.forEach((card) => {
+        card.classList.toggle("is-focused", card === activeCard);
+        card.classList.toggle("is-dimmed", card !== activeCard);
+      });
+    }
+
+    function clearDecisionFocus() {
+      decisionCards.forEach((card) => {
+        card.classList.remove("is-focused", "is-dimmed");
+      });
+    }
+
+    decisionCards.forEach((card) => {
+      card.addEventListener("mouseenter", () => focusDecision(card));
+      card.addEventListener("focus", () => focusDecision(card));
+      card.addEventListener("mouseleave", clearDecisionFocus);
+      card.addEventListener("blur", clearDecisionFocus);
+    });
+
+    function updateMeter() {
+      const total = checks.length;
+      const done = [...checks].filter((check) => check.checked).length;
+      meterBar.style.width = `${(done / total) * 100}%`;
+      meterText.textContent = `${done} de ${total} criterios listos.`;
+      if (done === total) meterText.textContent = "Listo: tu entrega cumple la revisión ética básica.";
+    }
+
+    checks.forEach((check) => check.addEventListener("change", updateMeter));
+
+    const citationData = {
+      chatgpt: {
+        title: "ChatGPT, OpenAI",
+        ref: "OpenAI. (2026). <em>ChatGPT</em> [Modelo de lenguaje grande]. https://chat.openai.com/",
+        parenthetical: "(OpenAI, 2026)",
+        narrative: "OpenAI (2026) fue utilizado como apoyo para revisar la estructura del borrador.",
+        statement: "Para apoyar la organización inicial de ideas y la revisión de redacción, utilicé ChatGPT (OpenAI). Las decisiones, análisis, verificación de información y conclusiones finales son de mi responsabilidad."
+      },
+      claude: {
+        title: "Claude, Anthropic",
+        ref: "Anthropic. (2026). <em>Claude</em> [Modelo de lenguaje grande]. https://claude.ai/",
+        parenthetical: "(Anthropic, 2026)",
+        narrative: "Anthropic (2026) fue utilizado para generar preguntas de estudio que luego adapté.",
+        statement: "Utilicé Claude (Anthropic) para formular preguntas de estudio y revisar la claridad de mis apuntes. Verifiqué el contenido con las fuentes del curso y mantengo la responsabilidad por el resultado final."
+      },
+      gemini: {
+        title: "Gemini, Google",
+        ref: "Google. (2026). <em>Gemini</em> [Modelo de lenguaje grande]. https://gemini.google.com/",
+        parenthetical: "(Google, 2026)",
+        narrative: "Google (2026) fue utilizado como apoyo para organizar información preliminar.",
+        statement: "Utilicé Gemini (Google) para organizar información preliminar y sugerir un esquema. La selección de contenidos, análisis crítico y conclusiones son de mi autoría."
+      },
+      copilot: {
+        title: "Microsoft Copilot",
+        ref: "Microsoft. (2026). <em>Copilot</em> [Asistente de inteligencia artificial]. https://copilot.microsoft.com/",
+        parenthetical: "(Microsoft, 2026)",
+        narrative: "Microsoft (2026) fue utilizado para revisar alternativas de organización visual.",
+        statement: "Utilicé Microsoft Copilot para sugerir una organización visual inicial de la presentación. Revisé, adapté y corregí el contenido antes de entregarlo."
+      },
+      perplexity: {
+        title: "Perplexity",
+        ref: "Perplexity AI. (2026). <em>Perplexity</em> [Motor de búsqueda asistido por IA]. https://www.perplexity.ai/",
+        parenthetical: "(Perplexity AI, 2026)",
+        narrative: "Perplexity AI (2026) fue utilizado para localizar fuentes que luego fueron verificadas.",
+        statement: "Utilicé Perplexity para localizar fuentes iniciales. Revisé las fuentes originales, descarté información no pertinente y cité únicamente documentos verificados."
+      },
+      imagen: {
+        title: "Generación de imágenes con IA",
+        ref: "OpenAI. (2026). <em>DALL-E</em> [Modelo de generación de imágenes]. https://openai.com/dall-e/",
+        parenthetical: "(OpenAI, 2026)",
+        narrative: "OpenAI (2026) fue utilizado para generar una imagen de apoyo visual.",
+        statement: "Para crear una imagen de apoyo visual utilicé una herramienta de inteligencia artificial generativa. La selección final, edición y uso comunicativo fueron revisados críticamente por mí."
+      }
+    };
+
+    const toolButtons = document.querySelectorAll(".tool-chip");
+    const titleEl = document.querySelector("#toolTitle");
+    const refEl = document.querySelector("#apaRef");
+    const parentheticalEl = document.querySelector("#parenthetical");
+    const narrativeEl = document.querySelector("#narrative");
+    const statementEl = document.querySelector("#statement");
+
+    toolButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const item = citationData[button.dataset.tool];
+        toolButtons.forEach((chip) => chip.classList.remove("active"));
+        button.classList.add("active");
+        titleEl.textContent = item.title;
+        refEl.innerHTML = item.ref;
+        parentheticalEl.textContent = item.parenthetical;
+        narrativeEl.textContent = item.narrative;
+        statementEl.textContent = item.statement;
+      });
+    });
+
+    document.querySelector("#copyCitation").addEventListener("click", async () => {
+      const text = `${titleEl.textContent}\n${refEl.textContent}\n${parentheticalEl.textContent}\n${narrativeEl.textContent}\n${statementEl.textContent}`;
+      await navigator.clipboard.writeText(text);
+      document.querySelector("#copyCitation").textContent = "Copiado";
+      setTimeout(() => document.querySelector("#copyCitation").textContent = "Copiar referencia", 1200);
+    });
+
+    const quizItems = [
+      {
+        q: "Tu docente pide un ensayo personal. Usas IA para redactar la conclusión completa y la entregas sin declarar. ¿Qué corresponde?",
+        options: ["No está permitido", "Está permitido si suena bien", "Solo debes cambiar algunas palabras"],
+        answer: 0,
+        feedback: "Correcto: sustituye tu reflexión y además oculta el uso de IA."
+      },
+      {
+        q: "Pides a IA que revise la claridad de un borrador escrito por ti y declaras ese uso. ¿Qué corresponde?",
+        options: ["Está permitido como apoyo", "Nunca está permitido", "No hace falta declararlo"],
+        answer: 0,
+        feedback: "Correcto: es apoyo formativo si mantienes autoría y transparencia."
+      },
+      {
+        q: "La IA entrega una cita de un artículo que no encuentras en la fuente original. ¿Qué haces?",
+        options: ["La uso igual", "La elimino o verifico en una fuente confiable", "La cito como si fuera de la IA"],
+        answer: 1,
+        feedback: "Correcto: nunca uses citas o referencias no verificadas."
+      },
+      {
+        q: "Quieres subir una entrevista de investigación real a un chatbot para resumirla. ¿Qué corresponde?",
+        options: ["Consulta antes y protege la privacidad", "Está permitido siempre", "No importa si no pones nombres"],
+        answer: 0,
+        feedback: "Correcto: puede contener información sensible y requiere autorización."
+      },
+      {
+        q: "Usas IA para crear una imagen decorativa en una infografía del curso. ¿Qué debes hacer?",
+        options: ["Declarar la herramienta y revisar pertinencia", "No mencionarlo porque es solo imagen", "Decir que la dibujaste tú"],
+        answer: 0,
+        feedback: "Correcto: el material visual generado también se declara."
+      }
+    ];
+
+    const quizEl = document.querySelector("#quiz");
+    const scoreText = document.querySelector("#scoreText");
+    let answers = new Array(quizItems.length).fill(null);
+
+    function renderQuiz() {
+      quizEl.innerHTML = "";
+      quizItems.forEach((item, index) => {
+        const card = document.createElement("article");
+        card.className = "quiz-card";
+        card.innerHTML = `<h3>Situación ${index + 1}</h3><p>${item.q}</p>`;
+        const options = document.createElement("div");
+        options.className = "quiz-options";
+        item.options.forEach((option, optionIndex) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "quiz-option";
+          button.textContent = option;
+          button.addEventListener("click", () => chooseAnswer(index, optionIndex));
+          options.appendChild(button);
+        });
+        const feedback = document.createElement("div");
+        feedback.className = "quiz-feedback";
+        feedback.id = `feedback-${index}`;
+        card.appendChild(options);
+        card.appendChild(feedback);
+        quizEl.appendChild(card);
+      });
+      updateScore();
+    }
+
+    function chooseAnswer(questionIndex, optionIndex) {
+      answers[questionIndex] = optionIndex;
+      const item = quizItems[questionIndex];
+      const card = quizEl.children[questionIndex];
+      const optionButtons = card.querySelectorAll(".quiz-option");
+      optionButtons.forEach((button, index) => {
+        button.classList.remove("correct", "wrong");
+        if (index === item.answer) button.classList.add("correct");
+        if (index === optionIndex && optionIndex !== item.answer) button.classList.add("wrong");
+      });
+      const feedback = document.querySelector(`#feedback-${questionIndex}`);
+      feedback.textContent = optionIndex === item.answer ? item.feedback : "Revisa el semáforo y vuelve a intentarlo.";
+      feedback.style.color = optionIndex === item.answer ? "var(--green)" : "var(--red)";
+      updateScore();
+    }
+
+    function updateScore() {
+      const score = answers.reduce((sum, answer, index) => sum + (answer === quizItems[index].answer ? 1 : 0), 0);
+      scoreText.textContent = `Puntaje: ${score}/${quizItems.length}`;
+    }
+
+    document.querySelector("#resetQuiz").addEventListener("click", () => {
+      answers = new Array(quizItems.length).fill(null);
+      renderQuiz();
+    });
+
+    renderQuiz();
+  </script>
+</body>
+</html>
